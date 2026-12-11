@@ -1,0 +1,1411 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pocket Poker</title>
+<meta name="theme-color" content="#0c1712">
+<link rel="manifest" href="/manifest.webmanifest?v=2" crossorigin="use-credentials">
+<link rel="icon" href="/poker-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/poker-192.png">
+<link rel="stylesheet" href="/poker.css?v=28">
+<svg class="glassDefinitions" aria-hidden="true" width="0" height="0"><defs>
+    <filter id="glassBar" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+      <feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAAwCAIAAADvpzSIAAAEo0lEQVR42u3d227cRhZG4VW7Tm0HURLkhf20uTNsdZt0s057LiQlckaJgwGGQID/Q0NQS7wqYGGT3QQrfPjwARH5d0p//2+frCs0bBK0WiKnCGARCusBj/9TwMcj44rv2EEcZAUscmLAKRITVvH3jAeOn/5xwP1g+0h/qvcrqVE6aWlVRc4LOBolkwr2Dt/oG9uv9Pq9gLcbt0+0K2sj7KQ73oidtYhaV5FTGEQjZ0ohNUJnDS6D2y9sP/51wLeNz5+5f6HvsGM75U5o5I5rAoucO4Fzpg7KwoBAN3LAjNsPbwV8dD7d+HLnfmcehEZqeMMaZeBTqypy6jVwcSpUIyVCYiZyJtxohSP/V8AfN66NvXNM1iIssoOTFnNpAoucO4EDeVGdd05ehMWapI41xsZvP38b8OPBtbMtdmiBFTBjGsHIkbFw16qKnDiBjRK5GBejGBZYgQRhMTrbwWN9FfB1sDt7YDdawjM2WQtzKozA0im0yFns6RQ6UyuXSi1YxhPJINCdh/Eq4OnszlfjnrgXmuNgATdipCVGx4dWVeTECZxeBVyxC16xwko0470TnRlIwHVxGC3RnBZoxkrEDJXUaI3eWAN0Fi1yzgQO5EQp1EItlEIsrAyFkSmJajwsPkUS0GBEeqFHemYU1mQNwqAPWqc1ZlPAIieJgVIohZzJiZywxIp4IkdyJEUKv59CGzOzEmuxnOksx525GM5YtMmc0LSwIqcEXCiRFElGDETDAiEwAxawpz+Gl4AJPN/o/NbNVg6ueEVOVF5F+Z2TbS2WyL/4allLIKKARUQBi4gCFlHAIqKARUQBi4gCFlHAIqKARUQBiyhgEVHAIqKARUQBiyhgEVHAIqKAReSVV8/ECmCvfn95G4wQKZHnx+CJyP9Za/jEJyzwl5+/v169TUA0YsLi8ysmQsQSMZESKT8/llY7fIucYzqtMRqjMwdz4OP5Yc9rsiZzMgdMElAgRfLTQ2gzXliZWMiFXJ6fTxuTAhY5MeDxvKdCb4RGbKxOb/RO74xGGy+n0A+LapREKYwKFa/YhVqplVLJGUtaVZGTLJ73VDgO0gEHdscPmtECzTkG1/UScHTeO++MllgFq/g77EK9UC+USsqEqFUVOYnDmLTOkYgRNyzg0Jz75Gtnd6a/BAw8DDanBzBSYmWsUJ4mcCFlTAGLnDiBx6QFDjBnLWyyOs3YA7tzfdls8Dngnw62zlgESIEVCEZ+2ps0koyg75tEzpzATovcjfC0U3dgBQ7YF9fO4/FtwMCvG+OCddJkLsIiOdXJi7gI+gRL5MSA56IvDgenL8JiTu6dL42P2x9H/hFw7fxyI2RypidIWKIYBZITtMG3yJkTeNE61vCGNTjod+53Pt84+lsBAz9umHF72iI4ECAt8iBmnUKLnD6BO6Ex74SdtdO+cPvMtn1z5J+/HfrhRmlsgz7wjjVSIWZMAYucZb0E7I3+Fd/pV7aP9OPPR77x9W4++Pk3jo3xgL/H6vO9WSJy3gSetME48J1x5Xh8+8i/vD+jPlIf8ch6gKKARc69Bp6Mxrrif/vx03dusAqT+EnrKXL6BP5nR/4HU/oxPsVOqxYAAAAASUVORK5CYII=" result="surface"/>
+      <feDisplacementMap in="SourceGraphic" in2="surface" scale=".044" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="glassPanel" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+      <feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAACSCAIAAAC7c4RtAAAGmElEQVR42u3by2okRxpA4RPXUrfxwnriflwvbNl0ISkzrrOQ1BePe2wzVIPhfCRJSsQq4PBnVmWFDx8+IOnfKf+dRetkPxM6YRLcM+lmAoREKOx3rMv/F/BenA+sJziInTRJy4Cl2wacIikRC9yx3nPes+M/D/jxgX5lPcEzsZE7TOJyh6WbB5wTuRArvOPukf4jj/d/O+DeuD7QrsyXeg9yg06cYMDSjcVITpRCrsQGjdm4NK739PpXAR8HH3/juNIf2c+EZ9LJOgmDNNgbtjss3WwCB1IgZ2qmDNIkLPaibvLm408cd98OuHV++8jTE+fBPOAgnuQDGqlTJtsJLN34FjpG8qAULpsMMUBgJkoiJX5NtPKNgB+uXA+Ok9ZYAwapU8fr+K1OYOm7TOCyqYEaqZ2UYbAaOZMK+8rP938W8MMj18Zj55iMxVqERdrsTdiUzdpOYOnGAW9iJG/q5rK5bNIiLNaiTFJnN9ojDz98HfDaXDtPk+fNAQNWIEZyhEgKjMCMbJzA0o0ncCQHSuASuURyJAYWDAibNWmd3zcrfBHww8nT4hmeA2ekJ3YiZkqBRd50mMEJLN38GThFSqZWLoVLoWRiYid6JAQWtMX9yS93XwT8Uu8RORNHZlT2JsKCECiREZmDvZzA0u0ncKZWauVSKRfihV1JGRIz0uD9+uIW+lwc0CItcy4ajMAOhMTOxEIp9Mro7OkOS7edwC9fAtfy2nCthMKuxMoujEyN3MFlcUYy8LzpkZ7pMAI9MRK7EAZ04qB2WmN01nCHpRuKkDO1UCq1UDOlEDI7EwozU16OyLvN+TKBe2AmJszISMzCqOxFnITJmPRBH/TO6t5CS7cMOFAKpVAyOZMTKRETO7ITOZLS68vS5dOHWDOwEiuyYL98XbRZGzZrszZzMxZ9MQZ0N1m6lfySbiRFYvh8rEAMhJc/IQbS50+hA59+ZLS/cX65MF7ppsrnFl8v/vv8h1tuSf/iZ2ZJBizJgCUZsGTAkgxYkgFLMmDJgCUZsCQDlgxYkgFLMmBJBiwZsCQDlmTAkgxYMmBJBizJgCUDlmTAkgxYkgFLBizJgCUZsCQDlgxYkgFLMmDJgCUZsCQDlmTAkgFLMmBJBiwZsCQDlmTAkgxYMmBJBizJgCUZsGTAkgxYkgFLBizJgCUZsCQDlgxYkgFLMmBJBiwZsCQDlmTAkgFLMmBJBizJgCUDlmTAkgxYkgFLBizJgCUZsGTAkgxYkgFLMmDJgCUZsCQDlgxYkgFLMmBJBiwZsCQDlmTAkgxYMmBJBizJgCUDlmTAkgxYkgFLBizJgCUZsCQDlgxYkgFLMmDJgCUZsCQDlmTAkgFLMmBJBiwZsCQDlmTAkv6BDBDeDggBAiGww+drAkRCpGQobpp0K72zByxY7A2bvQn78zUbgP16ZCAFYiImYiR8cX79ZyJlcqYUcnntXNItjE3vjM4crMGarAmTvVhv57VYkznfAi6BlEj5NdSR2YWdCZlcXtMtlVKI2R2WbmhBH/ROb4zOGITOGuzB7IzBfDmgr7db6HebEikvM7ZSCqGyK6FQK7VSKrWQCzG5w9JtAx6T1umd1ogNGqGzGyMxOj3QoS+e91vAl8Ud1EjNjMK+ECv7QrxQLp8bzpkQvYWWbmhvxqIPWqMUYmFn4skOjMAJbdEmB5yfJjDwfvEOWmQmyPQvA75QK7mSXgKWdLuAYS7GoEVKJAQWRNibvjgHR+QZntbr+teA708e72iwAiGSEysRM7lwKdRKKaTkBJZuPoHnogca5A2LOYmDlRiRI7zW+3B+HXDc/Nhpk7UJMN5KTpFLpARyIEUnsHTjgAMTxqIHzgiR8TaHBxybp8m1s/bXAQP3j7QLu5ImbbEWLNKmbuomb+ImLCewdNsJvDZj096+/k0LFuvl0bdzbTw8fl7/1fdC91d2JhVyZhYYxE5O1EgJpO0Elr7HM3CfpEEYrE4cMJiN8+Tp4OH61fqvAq6dnz6SEiXR0+vLWAnKJk9ifnsrS9JNJ/CgDzgZJ+FgH/SD44mPH2n92wEDdwfpV66btpkLFnGSB/nTh1iSbjyBxyR0ViMe8Mx8ol25PtDbH9f/yatVpXH/M4+N3lgNGrG+vcVhwNKNrcWY0JkNnllP9CuPD3+++JvvRv7wwP6d8571Hu6ITmDpe01gJqvDwXrifGCvb67/Xy83h8XdLwDrwn5HKARfpZRuHfBkdfYz6/zr9X/r1wnxhNO9lb5HwPufrP8PMVHQAnjp010AAAAASUVORK5CYII=" result="surface"/>
+      <feDisplacementMap in="SourceGraphic" in2="surface" scale=".066" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="glassSeat" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+      <feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKQAAABHCAIAAAAGB3s6AAAEfUlEQVR42u3dy27bOBSA4f/wkJQdtGmA9oH7sF2miGNbtsTbmUWSmbaTXjDAACp6fmgRIIIX/EDqsqDk48ePeH9G8cf/ts44wkroiPlwbTERgsLEuMX0P2EvB9ojXAgrWknDsbeLHQOaCBPc0N6x3P0ydlmY76lHbCZcSYVc0UHwcd1kATSQEykT9tjM/sz8gbL7Gfb5xOkz5cg4Ixfigq2ERho+qlud2RADOZInYkEqo7FrnN5zfvt97NOZhweuZ+oMF/RCXpBCalj3Ud0utiopMnXyQAGhBlJAhNOb17CXwucT5yvLQi9IIVasopXeMJ/ZW8YeJGMSdkosSKIvpEQ4UTNL/hf2/cyxMFdKp3eCkQ2BBB385mzT2JBggp2RjdDpnVQJhTbz6Rvsw8Kxch5coAgWUGVEtFMHHZ/Z28YOpEiO7CJZ0YAJCWTQKncLh90X2I+N2bgIF6VGLBMHZiShKb079taxo5ITU2bKxIxFooJQjXeNw98zuxsXuAaWyJKpBkJXJFErrTI65uv4hrGDEJWUnr1jhgnNjEgJ3IAaXYjAcbAGSmI1ilAVEqOijdronTH8or3tR21BA0mfF/OYICGJ/sQfuB08KBFYoSo10wIt0Tp06PROH4zx8kJOfFS32DCsEwwNz+t5VFBMiUqKJGX6ZxkPjMRQRqIbw8AYxjDMMNDAfu+jutGu0K/IeF7Pnw4Effk7BFResE0w4QevQ31Kbzzb/+Si/iToL7z/pEu7D4Fje47tObbn2J5je47tObbn2J5je47tObZje47tObbn2J5je47tObbn2J5je47tObZje47tObbn2J5je47tObbn2J5je47tObZje47tObbn2J5je47tObb3fxUBEeRpO0t57XjaWf7qY7XdZP8ybe2VwwZmYERAAyESlBBRZSgoQQmKBCTQjWtn77tQb7K9oIoJNhiD0Rkvm0qPzmiMTm/QicAESUmZmIkJS5CICY1oJCgWGL5Z7YavxGKMQe/0RmtQodIqrVILtbC2l2X8djCF503o+4RMMBEzKZMSmnyz8a03jN6plVrRwiiwUldWoRhr4zhesNW4gX2gREZGd9iOuCNPpExMz+u5t80MxqB1aqUUZKUrJlRj6VwrF+j2gg28a8xGFVBKxDKayRN5ImY0OvamsfugNYqyCmbowBpFuQiz8di+uBsH7hbOe9pAIAk9EJQcyZEUHfs3wK5QBtoZSgh0ocA8OFYOy9fYwIeZtiNUlk7viBGNCRL4JXvr2FBhBTGaIZ3eWSrnwv389XP2U7vC+xMhkRI1QUIjWUmCGqI+qhvG7tTG+vQ5zQKFunC98nBiKa9hA2/PiHAKlMAQBOIgdV/Gf4dlvCErfUEujJly5vTA+fzVmd9+UvnNiVyZG7VhlVCeb8gde8vYbVAqVqhXbKYeme8py7dnvvKx9LyQP7Hc0d7BDWFCEyH4dXvDD9mDUmkrXGiPLIfXz4zf+4ndAQ6YMm5hQvwmbbMz22idtjKOP/nMefzxD0lHH3w8f4O78V/pLzkXIwzoILG/AAAAAElFTkSuQmCC" result="surface"/>
+      <feDisplacementMap in="SourceGraphic" in2="surface" scale=".085" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+</defs></svg>
+<div class="loungeBackdrop" aria-hidden="true"><img src="/poker-room.webp" alt="" fetchpriority="high"></div>
+<main id="app" data-view="table"><header><div class="brand"><img src="/poker-192.png" alt="" width="36" height="36"><div><h1>Pocket Poker</h1><small class="brandCaption">Track · Play · Settle</small></div></div><div class="buttons"><button id="install" type="button">Install</button><button id="fullScreen" type="button" aria-label="Enter full screen" title="Enter full screen" hidden>⛶</button><button id="undo" title="Undo latest change">Undo</button></div></header>
+<nav id="screenTabs" aria-label="App screens"><span class="tabLens" aria-hidden="true"></span><button type="button" data-screen="table">Table</button><button type="button" data-screen="players">Players</button><button type="button" data-screen="history">History</button></nav>
+<div id="pullHint" style="position:fixed;z-index:10;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);padding:7px 12px;background:#20362a;border:1px solid #52705c;border-radius:10px;pointer-events:none" role="status" hidden>Pull to refresh</div>
+<div id="syncBanner" role="status" hidden><span id="syncNotice"></span><button id="reloadGame" type="button">Reload</button></div><div id="workspacePanel">
+<section id="board"><div id="dealtCards" aria-hidden="true"></div><div id="stage">Table setup</div><div class="potLine"><span aria-hidden="true">❧</span><div id="pot">₹0</div><span aria-hidden="true">❧</span></div><div id="price" class="muted"></div><div class="suits" aria-hidden="true"><span>♠</span><span>♥</span><span>♣</span><span>♦</span></div><div class="feltChips redChips" aria-hidden="true"><i></i><i></i></div><div class="feltChips goldChips" aria-hidden="true"><i></i><i></i></div></section>
+<section id="tableIdle" hidden><button class="primary" id="openPlayers" type="button">Set up table</button></section>
+<section id="tableFinal" hidden aria-labelledby="tableFinalTitle"><h2 id="tableFinalTitle" tabindex="-1">Final results</h2><p id="tableWinner" class="resultWinner"></p><small>Net profit accounts for starting balance, rebuys, and wallet adjustments.</small><div id="tableFinalCards" class="mobileResults"></div></section>
+<section id="seatsPanel"><div class="line"><h2>Players</h2><small id="playerHint"></small></div><div id="players" class="grid"></div>
+<form id="setup"><div class="fields"><label>Name<input id="name" maxlength="24" required placeholder="Player name"></label><label>Wallet (₹)<input id="wallet" type="number" min="0" max="10000000" step=".01" value="500" required></label><label id="startingField" hidden>Starting wallet (₹)<input id="startingWallet" type="number" min="0" max="10000000" step=".01"></label></div><div class="buttons"><button class="primary" id="savePlayer">Add player</button><button type="button" id="clearEdit" hidden>Cancel edit</button><button type="button" id="remove" hidden>Remove</button><button type="button" id="sit" hidden>Sit out</button><button type="button" id="seat" hidden>Move seat earlier</button><button type="button" id="seatLater" hidden>Move seat later</button><button type="button" id="dealer" hidden>Set next dealer</button></div></form>
+<div id="savedArea" hidden><h2>Saved players</h2><div id="savedPlayers" class="buttons"></div></div><form id="stakes"><div class="fields"><label>Small blind (₹)<input id="sb" type="number" min=".01" max="10000000" step=".01" required></label><label>Big blind (₹)<input id="bb" type="number" min=".01" max="10000000" step=".01" required></label><label>Ante per player (₹)<input id="ante" type="number" min="0" max="10000000" step=".01" required></label></div><label><input id="checkToClose" type="checkbox" checked> Everyone checks to advance (house rule)</label><label>All-in payouts<select id="potRule"><option value="combined">One combined pot</option><option value="side">Standard side pots</option></select></label><small id="potRuleHelp"></small><div class="buttons"><button type="button" id="standardRules">Use standard betting and side pots</button><button type="button" id="houseRules">Use house rules</button></div><div><button class="primary" id="start">Start hand</button></div></form></section>
+<div id="tableControls" hidden><div id="dockInner">
+<div id="dockActions"><div class="turnLine"><strong id="dockTurn"></strong><span id="tableActivity" role="status" aria-label="Latest action"></span></div><div class="buttons"><button class="primary" id="call">Check</button><button id="fold">Fold</button><button id="allin">All in</button><button id="customToggle" type="button" aria-controls="actions" aria-expanded="false">Custom</button></div><div class="buttons" id="quickWagers" role="group" aria-label="Quick bets and raises"></div>
+</div>
+<div class="buttons" id="roundControls" hidden><button id="next">Next street</button><button id="settle">Award pot</button></div>
+<div id="betweenHands" class="buttons" hidden><button id="quickNext" class="primary" type="button">Next hand</button><button id="rebuyAtTable" type="button" aria-controls="rebuyPanel" aria-expanded="false">Rebuy</button><button id="finishAtTable" type="button">Finish Game</button></div>
+</div></div>
+<section id="actions" aria-label="Custom betting actions" hidden><h2 id="actor" class="visually-hidden">Player actions</h2>
+<form id="betForm"><label id="betLabel" for="amount">Bet amount (₹)</label><div class="betEntry"><div class="stepper"><button id="less" type="button" aria-label="Decrease amount">−</button><input id="amount" type="number" min=".01" step=".01" inputmode="decimal" required placeholder="₹"><button id="more" type="button" aria-label="Increase amount">+</button></div><button id="bet" class="primary">Bet</button></div><small id="deduction" aria-live="polite"></small></form>
+<div class="buttons"><button type="button" id="minimum">Minimum</button><button type="button" id="potSize">Pot-size wager</button></div>
+<small id="actionHelp" class="visually-hidden"></small>
+<details id="voiceTools"><summary>Voice or typed command</summary><div class="buttons"><button id="mic" type="button">Speak action</button></div>
+<small id="voiceHelp">Try “call”, “raise to one hundred”, or “all in”. Review before applying.</small>
+<div id="voiceReview" hidden><p id="voiceCommand" role="status"></p><div class="buttons"><button id="voiceApply" class="primary">Apply action</button><button id="voiceCancel">Cancel</button></div></div>
+<form id="commandForm"><label for="command">Voice or typed command</label><div class="fields"><input id="command" autocomplete="off" placeholder="Raise to one hundred"><button>Review command</button></div></form>
+</details></section>
+<section id="payout" hidden><h2>Award the pot</h2><p class="muted">Tap the winner. Select multiple players for a tie.</p><form id="winners"></form><section id="cardResults" aria-label="Calculated hands" hidden></section><details id="cardCalculator"><summary>Calculate from cards (optional)</summary><form id="cards"><div id="cardSlots"></div><small>Tap a slot, choose a suit, then tap a card.</small><div><button>Find winners from cards</button></div></form></details></section>
+<section id="rebuyPanel" hidden><h2>Rebuy</h2><form id="buyInAll"><label>Buy in all players (₹)<input id="allAmount" type="number" min=".01" max="10000000" step=".01" required></label><div><button>Add to every seated wallet</button></div></form><form id="rebuyForm"><div class="fields"><label>Player<select id="rebuyPlayer" required></select></label><label>Amount (₹)<input id="rebuyAmount" type="number" min=".01" max="10000000" step=".01" required></label></div><div><button>Add to wallet</button></div></form></section>
+<details id="gameSummary"><summary id="summaryTitle">Game summary</summary><small id="summaryHelp"></small><p id="summaryWinner" class="resultWinner" hidden></p><div class="tableScroll"><table><thead><tr><th scope="col">Player</th><th scope="col">Starting</th><th scope="col">Rebuys</th><th scope="col">Adjustments</th><th scope="col">Wallet</th><th scope="col">Net</th></tr></thead><tbody id="summaryRows"></tbody></table></div><div id="summaryCards" class="mobileResults"></div></details>
+<details id="gameHistory"><summary>Game History</summary><p id="archiveEmpty" class="muted">Finished games will appear here.</p><label id="archivePicker" hidden>Find a saved game<input id="archiveSearch" type="search" placeholder="Search by player or date"><select id="archiveSelect" aria-label="Saved game"></select></label><div id="archiveDetails" hidden><p id="archiveMeta"></p><p id="archiveWinner" class="resultWinner"></p><label>Show actions<select id="archiveHand"></select></label><div class="tableScroll"><table><thead><tr><th scope="col">Player</th><th scope="col">Starting</th><th scope="col">Rebuys</th><th scope="col">Adjustments</th><th scope="col">Wallet</th><th scope="col">Net</th></tr></thead><tbody id="archiveRows"></tbody></table></div><div id="archiveCards" class="mobileResults"></div><details open><summary>Recent actions</summary><ol id="archiveLog"></ol></details></div></details>
+<section id="sessionPanel"><div class="buttons"><button id="finishGame" type="button">Finish Game</button><button id="newGame" type="button">New Game</button></div>
+<details><summary>Backups and display</summary><p id="saveStatus" role="status">Saved on this device</p><div class="buttons"><button id="exportGame" type="button">Export backup</button><button id="importGame" type="button">Restore backup</button></div><input id="backupFile" type="file" accept=".json,application/json" hidden><label><input id="lightEffects" type="checkbox"> Lighter effects</label></details></section>
+<details id="historyPanel"><summary>Hand history</summary><ol id="history"></ol></details>
+</div><p id="notice" role="status"></p>
+</main>
+<dialog id="playerDetails" aria-labelledby="detailName">
+<div class="playerDetailTop"><h2 id="detailName"></h2><form method="dialog"><button aria-label="Close player details">×</button></form></div>
+<p id="detailStatus" class="muted"></p>
+<dl id="detailWallets"></dl>
+<form method="dialog"><button class="primary">Done</button></form>
+</dialog>
+<dialog id="cardPicker" aria-labelledby="cardPickerTitle"><h2 id="cardPickerTitle">Choose a card</h2><div id="suitChoices" role="group" aria-label="Suit"></div><div id="rankChoices" role="group" aria-label="Card rank"></div><div class="buttons"><button type="button" id="clearCard">Clear card</button><form method="dialog"><button class="primary">Done</button></form></div></dialog>
+<dialog id="installHelp"><h2>Install Pocket Poker</h2><p>On Android, open this page in Chrome. In the browser menu, choose Install app or Add to Home screen.</p><p>On iPhone or iPad, open this page in Safari, tap Share, then Add to Home Screen.</p><form method="dialog"><button class="primary">Done</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const key='pocket-poker-v1';
+let lastSaved, journal=[], customOpen=false, tableRebuyOpen=false, pendingUpdate=false;
+const storedState=()=>{try{return localStorage.getItem(key);}catch{return null;}};
+lastSaved=storedState();
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const effectsReduced=()=>reducedMotion.matches||$('app').classList.contains('lightEffects');
+let payoutAnimation=[];
+function animateElement(element,frames,options){
+  if(effectsReduced()||!element?.animate)return null;
+  return element.animate(frames,options);
+}
+function centerOf(element){
+  const rect=element?.getBoundingClientRect();
+  return rect?.width&&rect.height?{x:rect.left+rect.width/2,y:rect.top+rect.height/2}:null;
+}
+function seatElement(id){
+  return [...$('players').children].find(card=>card.dataset.seatId===id);
+}
+function flyChip(from,to,delay=0,index=0){
+  if(!from||!to||effectsReduced())return null;
+  const chip=document.createElement('span');
+  chip.className='motionChip';
+  chip.dataset.color=['gold','red','jade'][index%3];
+  chip.setAttribute('aria-hidden','true');
+  chip.style.left=from.x+'px';chip.style.top=from.y+'px';
+  document.body.append(chip);
+
+  const dx=to.x-from.x,dy=to.y-from.y;
+  const lift=Math.min(68,Math.max(26,Math.abs(dx)*.25+Math.abs(dy)*.14));
+  const angle=index%2===0?1:-1;
+  const pose=(x,y,scale,spin,flip)=>'translate(-50%,-50%) translate3d('+x+'px,'+y+'px,0) rotate('+spin*angle+'deg) rotateY('+flip*angle+'deg) scale('+scale+')';
+  const motion=animateElement(chip,[
+    {transform:pose(0,0,.65,0,0),opacity:0},
+    {transform:pose(dx*.16,dy*.16-lift*.56,1,65,72),opacity:1,offset:.2},
+    {transform:pose(dx*.54,dy*.54-lift,1.06,178,159),opacity:1,offset:.5},
+    {transform:pose(dx,dy,.9,342,360),opacity:1,offset:.79},
+    {transform:pose(dx+2*angle,dy-6,.84,367,360),opacity:1,offset:.89},
+    {transform:pose(dx,dy,.72,378,360),opacity:0}
+  ],{duration:420+index*12,delay,fill:'backwards',easing:'cubic-bezier(.22,.7,.28,1)'});
+  if(!motion){chip.remove();return null;}
+  return motion.finished.then(()=>{chip.remove();return true;},()=>{chip.remove();return false;});
+}
+function flyBet(origin,destination,amount){
+  if(!origin||!destination||effectsReduced())return;
+  const count=amount>=100000?5:amount>=30000?4:3;
+  let last;
+  for(let i=0;i<count;i++){
+    const spread=(i-(count-1)/2)*5;
+    last=flyChip({x:origin.x+spread,y:origin.y},
+      {x:destination.x+spread,y:destination.y+Math.abs(spread)*.22},i*36,i);
+  }
+  last?.then(landed=>{
+    if(!landed||effectsReduced()||$('app').dataset.view!=='table'||$('app').dataset.mode!=='playing')return;
+    const ring=document.createElement('span');
+    ring.className='chipLanding';
+    ring.setAttribute('aria-hidden','true');
+    ring.style.left=destination.x+'px';ring.style.top=destination.y+'px';
+    document.body.append(ring);
+    const flash=animateElement(ring,[
+      {transform:'translate(-50%,-50%) scale(.55)',opacity:.85},
+      {transform:'translate(-50%,-50%) scale(2.2)',opacity:0}
+    ],{duration:220,easing:'ease-out'});
+    if(flash)flash.finished.then(()=>ring.remove(),()=>ring.remove());
+    else ring.remove();
+    pulse($('pot'));
+  });
+}
+function pulse(element){
+  animateElement(element,[{filter:'brightness(1)'},{filter:'brightness(1.35)'},{filter:'brightness(1)'}],{duration:340,easing:'ease-out'});
+}
+const screens=['table','players','history'];
+const tabs=$('screenTabs');
+let screenDrag=null, swallowDragClick=false;
+function setTabPosition(position){
+  tabs.style.setProperty('--tab-position',Math.max(0,Math.min(screens.length-1,position)));
+}
+function showScreen(screen){
+  const previous=screens.indexOf($('app').dataset.view), next=screens.indexOf(screen);
+  if(next<0)return;
+  setTabPosition(next);
+  $('app').dataset.view=screen;
+  const panel=$('workspacePanel');
+  if(previous!==next){
+    panel.scrollTop=0;
+    if(screen==='history')$('gameSummary').open=true;
+    panel.getAnimations?.().forEach(animation=>animation.cancel());
+    const direction=Math.sign(next-previous);
+    animateElement(panel,[{opacity:.76,transform:'translateX('+direction*18+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:260,easing:'cubic-bezier(.22,.72,.24,1)'});
+  }
+  for(const button of tabs.querySelectorAll('[data-screen]')){
+    button.setAttribute('aria-pressed',String(button.dataset.screen===screen));
+  }
+}
+for(const button of tabs.querySelectorAll('[data-screen]')){
+  button.onclick=()=>showScreen(button.dataset.screen);
+}
+$('app').addEventListener('pointerdown',event=>{
+  swallowDragClick=false;
+  if(!event.isPrimary||event.button!==0)return;
+  if(event.target.closest('input,textarea,select,[contenteditable],.seatDragHandle'))return;
+  const inTabs=!!event.target.closest('#screenTabs');
+  if(event.pointerType==='mouse'&&!inTabs)return;
+  const tableScroll=event.target.closest('.tableScroll');
+  screenDrag={
+    id:event.pointerId,x:event.clientX,y:event.clientY,index:screens.indexOf($('app').dataset.view),
+    inTabs,tableScroll,scrollStart:tableScroll?.scrollLeft??0,horizontal:false,scrollTable:false
+  };
+});
+window.addEventListener('pointermove',event=>{
+  const drag=screenDrag;
+  if(!drag||drag.id!==event.pointerId)return;
+  const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+  if(!drag.horizontal){
+    if(Math.abs(dy)>9&&Math.abs(dy)>=Math.abs(dx)){screenDrag=null;return;}
+    if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(dy)*1.25)return;
+    drag.horizontal=true;
+    const table=drag.tableScroll;
+    drag.scrollTable=!!table&&(dx<0?table.scrollLeft<table.scrollWidth-table.clientWidth-1:table.scrollLeft>1);
+    $('app').setPointerCapture?.(event.pointerId);
+    $('workspacePanel').getAnimations?.().forEach(animation=>animation.cancel());
+    tabs.classList.add('isDragging');
+  }
+  if(drag.scrollTable){drag.tableScroll.scrollLeft=drag.scrollStart-dx;return;}
+  if(reducedMotion.matches)return;
+  const position=drag.index+(drag.inTabs?dx/(tabs.clientWidth/3):-dx/130);
+  setTabPosition(position);
+  const pageOffset=dx*(drag.inTabs?-.14:.26);
+  $('workspacePanel').style.transform='translateX('+Math.max(-39,Math.min(39,pageOffset))+'px)';
+});
+function endScreenDrag(event,cancelled=false){
+  const drag=screenDrag;
+  if(!drag||drag.id!==event.pointerId)return;
+  screenDrag=null;
+  const panel=$('workspacePanel'), from=panel.style.transform;
+  panel.style.transform='';
+  tabs.classList.remove('isDragging');
+  if(!drag.horizontal)return;
+  swallowDragClick=!cancelled;
+  const dx=event.clientX-drag.x;
+  const current=drag.index;
+  let next=current;
+  if(!cancelled&&!drag.scrollTable&&Math.abs(dx)>=38){
+    const direction=Math.sign(dx);
+    const towards=drag.inTabs?current+direction:current-direction;
+    if(drag.inTabs){
+      const stepped=Math.round(dx/(tabs.clientWidth/3));
+      next=screens[towards]?current+(stepped||direction):current-direction;
+    }else next=towards;
+  }
+  next=Math.max(0,Math.min(screens.length-1,next));
+  if(next!==current)showScreen(screens[next]);
+  else{
+    setTabPosition(current);
+    if(from)animateElement(panel,[{transform:from},{transform:'translateX(0)'}],{duration:170,easing:'ease-out'});
+  }
+}
+window.addEventListener('pointerup',event=>endScreenDrag(event));
+window.addEventListener('pointercancel',event=>endScreenDrag(event,true));
+$('app').addEventListener('click',event=>{
+  if(!swallowDragClick||event.detail===0)return;
+  swallowDragClick=false;event.preventDefault();event.stopImmediatePropagation();
+},true);
+$('openPlayers').onclick=()=>showScreen('players');
+const fresh={players:[],street:-1,hand:0,log:[],acted:[],minRaise:1};
+let s=structuredClone(fresh), undo=[], editing=null, archives=[];
+const defaults={sb:500,bb:1000,ante:0};
+const roster=new Map();
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+let listening=false, voiceDraft=null;
+try {const saved=JSON.parse(localStorage.getItem(key)); if(saved){s=saved.state;undo=saved.undo??[];archives=saved.archives??[];journal=saved.journal??[];if(saved.roster)for(const player of saved.roster)roster.set(player.id,player);else for(const state of [...undo,s])remember(state)}} catch {}
+function migrate(state){
+  state.settings??={...defaults};
+  if(state.street<0||state.actionAt)return state;
+  state.actionAt=Object.fromEntries((state.acted??[]).map(id=>[id,Math.max(0,...state.players.map(p=>p.street))]));
+  state.handBlind=state.blindMinimum??1;
+  state.forcedPrice=0;
+  state.legacy=true;
+  return state;
+}
+migrate(s);undo.forEach(migrate);
+if(!journal.length&&s.log.length){
+  let hand=0;
+  journal=[...s.log].reverse().map(action=>{
+    const start=action.match(/^Hand (\d+) ·/);
+    if(start)hand=Number(start[1]);
+    return {session:s.sessionKey??'legacy',hand,action};
+  });
+}
+const startingWallets=new Map();
+for(const state of [...undo,s]){
+  for(const player of state.players){
+    if(!startingWallets.has(player.id))startingWallets.set(player.id,player.startingWallet??player.wallet+(player.total??0));
+    player.startingWallet??=startingWallets.get(player.id);
+  }
+}
+for(const player of roster.values())player.startingWallet??=startingWallets.get(player.id)??player.wallet;
+
+const streets=['Preflop','Flop','Turn','River'];
+const rupees=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:0,maximumFractionDigits:2});
+const money=n=>rupees.format(n/100);
+const quickIncrements=[100,150,200,300,500,1000,1500,2000].map(rupees=>rupees*100);
+function wagerButton(increment,p,allowed){
+  const price=high(), target=price+increment;
+  const button=document.createElement('button');
+  button.type='button';
+  const label=document.createElement('span'), numeral=document.createElement('strong');
+  label.className='wagerVerb';label.textContent=price?'Raise by':'Bet';
+  numeral.className='wagerAmount';numeral.textContent=(price?'+':'')+money(increment);
+  button.append(label,numeral);
+  button.disabled=!allowed||target-p.street>p.wallet||
+    (increment<s.minRaise&&target-p.street!==p.wallet);
+  if(!button.disabled&&target-p.street!==increment){
+    const debit=document.createElement('small');
+    debit.textContent=money(target-p.street)+' debit';
+    button.append(debit);
+  }
+  if(button.disabled&&allowed){
+    button.title=target-p.street>p.wallet?'This wallet cannot cover the wager.':'Below the minimum raise of '+money(s.minRaise)+'.';
+  }
+  button.title=button.title||(price?'Raise to ':'Bet ')+money(target)+(p?' · '+money(target-p.street)+' from wallet':'');
+  button.setAttribute('aria-label',label.textContent+' '+money(increment)+(p?' · '+money(target-p.street)+' from wallet':''));
+  button.onclick=()=>action('bet',high()+increment);
+  return button;
+}
+function renderWagers(p,allowed){
+  $('quickWagers').replaceChildren(...quickIncrements.map(n=>wagerButton(n,p,allowed)));
+
+}
+const amount=id=>Math.round(Number($(id).value)*100);
+const active=()=>s.players.filter(p=>!p.folded);
+const able=()=>active().filter(p=>p.wallet>0);
+const posted=()=>Math.max(0,...s.players.map(p=>p.street));
+const high=()=>Math.max(posted(),able().length>1?(s.forcedPrice??0):0);
+const pot=()=>s.players.reduce((sum,p)=>sum+p.total,0);
+const due=p=>Math.max(0,high()-p.street);
+const acted=p=>Object.hasOwn(s.actionAt??{},p.id);
+const checkToClose=()=>s.settings.checkToClose!==false;
+const checked=p=>s.checked?.includes(p.id)??false;
+const owed=()=>active().length<2?[]:able().filter(p=>
+  due(p)>0 || (able().length>1&&(checkToClose()?!checked(p):!acted(p)))
+);
+const actor=()=>owed().find(p=>p.id===s.turn)??owed()[0];
+const canRaise=p=>p&&able().length>1&&(!acted(p)||high()-s.actionAt[p.id]>=s.minRaise||(checkToClose()&&due(p)===0));
+const joinable=p=>p.wallet>0&&!p.paused;
+const tell=msg=>$('notice').textContent=msg;
+function remember(state){
+  if(state.street>=0)return;
+  for(const {id,name,wallet,startingWallet} of state.players)roster.set(id,{id,name,wallet,startingWallet});
+}
+function backupData(){
+  return {version:1,state:s,undo,archives,journal,roster:[...roster.values()]};
+}
+function save(){
+  remember(s);
+  try{
+    lastSaved=JSON.stringify(backupData());
+    localStorage.setItem(key,lastSaved);
+    $('saveStatus').textContent='Saved on this device';
+  }catch{
+    lastSaved=storedState();
+    $('saveStatus').textContent='Save failed. Export a backup to keep this session.';
+    tell('This device could not save the game. Export a backup in Players.');
+  }
+}
+function updateSyncNotice(){
+  const changed=storedState()!==lastSaved;
+  $('syncBanner').hidden=!changed&&(!pendingUpdate||s.street>=0);
+  $('syncNotice').textContent=changed?'This game changed in another tab. Reload to continue.':'An update is ready. Reload between hands.';
+}
+function canWrite(){
+  if(storedState()===lastSaved)return true;
+  updateSyncNotice();
+  tell('Reload this tab before making another change.');
+  return false;
+}
+window.addEventListener('storage',event=>{if(event.key===key)updateSyncNotice();});
+$('reloadGame').onclick=()=>location.reload();
+function exportBackup(){
+  const url=URL.createObjectURL(new Blob([JSON.stringify(backupData(),null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='pocket-poker-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('exportGame').onclick=exportBackup;
+$('importGame').onclick=()=>$('backupFile').click();
+function validBackup(data){
+  const validPlayer=p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&['wallet','street','total'].every(key=>Number.isSafeInteger(p[key])&&p[key]>=0);
+  const validState=state=>state&&Number.isInteger(state.street)&&state.street>=-1&&state.street<=3&&Array.isArray(state.players)&&state.players.every(validPlayer)&&new Set(state.players.map(p=>p.id)).size===state.players.length&&Array.isArray(state.log)&&state.log.every(line=>typeof line==='string')&&state.settings&&['sb','bb','ante'].every(key=>Number.isSafeInteger(state.settings[key])&&state.settings[key]>=0);
+  return data?.version===1&&validState(data.state)&&Array.isArray(data.undo)&&data.undo.every(validState)&&Array.isArray(data.roster)&&data.roster.every(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&Number.isSafeInteger(p.wallet)&&p.wallet>=0)&&Array.isArray(data.archives)&&data.archives.every(a=>a&&typeof a.id==='string'&&Number.isFinite(a.endedAt)&&Array.isArray(a.results)&&Array.isArray(a.log)&&a.settings)&&Array.isArray(data.journal);
+}
+$('backupFile').onchange=async()=>{
+  const file=$('backupFile').files[0];$('backupFile').value='';
+  if(!file||!canWrite())return;
+  let data;
+  try {data=JSON.parse(await file.text());}catch{return tell('This file could not be read. Choose a Pocket Poker JSON backup.');}
+  if(!validBackup(data))return tell('This is not a valid Pocket Poker backup.');
+  if(!window.confirm('Replace the game and history on this device with this backup?'))return;
+  if(!canWrite())return;
+  s=data.state;undo=data.undo;archives=data.archives;journal=data.journal;
+  roster.clear();for(const player of data.roster)roster.set(player.id,player);
+  migrate(s);undo.forEach(migrate);
+  $('payout').hidden=true;customOpen=false;
+  save();loadStakes();edit(null);showScreen(s.finished||s.street>=0?'table':'players');
+};
+try{$('lightEffects').checked=localStorage.getItem('pocket-poker-light-effects')==='1';}catch{}
+$('app').classList.toggle('lightEffects',$('lightEffects').checked);
+$('lightEffects').onchange=()=>{
+  $('app').classList.toggle('lightEffects',$('lightEffects').checked);
+  try{localStorage.setItem('pocket-poker-light-effects',$('lightEffects').checked?'1':'0');}catch{}
+};
+function change(fn){
+  if(!canWrite())return;
+  const before={pot:pot(),street:s.street,actor:actor()?.id};
+  const isTable=$('app').dataset.view==='table'&&!effectsReduced();
+  const origin=isTable?centerOf(seatElement(before.actor)):null;
+  const seats=isTable?new Map([...$('players').children].map(card=>[card.dataset.seatId,centerOf(card)])):null;
+  payoutAnimation=[];
+  undo.push({...structuredClone(s),journalLength:journal.length}); if(undo.length>60)undo.shift();
+  clearVoice();tell('');fn();save();render();
+  if(!isTable||$('app').dataset.view!=='table')return;
+  const destination=centerOf($('pot'));
+  if(payoutAnimation.length){
+    payoutAnimation.forEach((id,i)=>{
+      const target=seats.get(id)??centerOf($('notice'))??centerOf($('quickNext'));
+      flyChip(destination,target,i*45);
+      flyChip(destination,target,i*45+55);
+    });
+    pulse($('board'));
+  }else if(pot()>before.pot&&s.street>=0&&origin){
+    const chipStack=centerOf($('board').querySelector('.goldChips'))??destination;
+    flyBet(origin,chipStack,pot()-before.pot);
+  }
+  if(s.street>=0&&s.street!==before.street)pulse($('stage'));
+  const nextActor=actor()?.id;
+  if(nextActor&&nextActor!==before.actor)pulse(seatElement(nextActor));
+}
+function note(msg){
+  s.log.unshift(msg);if(s.log.length>150)s.log.pop();
+  journal.push({session:s.sessionKey??'legacy',hand:s.hand,action:msg});
+}
+function clockwise(id){
+  const index=s.players.findIndex(p=>p.id===id);
+  return s.players.slice(index+1).concat(s.players.slice(0,index+1));
+}
+function pickAfter(id){s.turn=clockwise(id).find(p=>owed().includes(p))?.id??null;}
+function uncalledWager(){
+  const [top,second]=[...s.players].sort((a,b)=>b.street-a.street);
+  const excess=top.street-(second?.street??0);
+  return {top,excess:excess>0&&!top.folded?excess:0};
+}
+function returnUncalled(){
+  const {top,excess}=uncalledWager();
+  if(excess>0){
+    move(top,-excess);
+    note(top.name+' got back '+money(excess)+' uncalled');
+  }
+}
+function move(p,n){p.wallet-=n;p.street+=n;p.total+=n;}
+function totalLabel(p){return p.folded?'Folded':p.wallet===0?'All in':due(p)>0?'To call '+money(Math.min(due(p),p.wallet)):checkToClose()?(checked(p)?'Checked':'Check or raise'):acted(p)?'Acted':'Ready';}
+function renderDeduction(){
+  const p=actor(), target=amount('amount');
+  const valid=p&&Number.isSafeInteger(target)&&target>high()&&target-p.street<=p.wallet;
+  $('deduction').textContent=valid?(high()?'Raise to ':'Bet ')+money(target)+' · '+money(target-p.street)+' from '+p.name+'’s wallet':'';
+}
+function gameResults(){
+  const seated=new Set(s.players.map(p=>p.id));
+  const players=[...s.players,...Object.values(s.departed??{}).filter(p=>!seated.has(p.id))];
+  return players.map(p=>{
+    const account=s.accounts?.[p.id];
+    const starting=p.sessionStartWallet??p.startingWallet??p.wallet;
+    const rebuys=account?.rebuys??0, adjustments=account?.adjustments??0;
+    return {
+      name:p.name+(seated.has(p.id)?'':' (left table)'),starting,rebuys,adjustments,wallet:p.wallet,topUps:account?.topUps??Math.max(0,adjustments),withdrawals:account?.withdrawals??Math.max(0,-adjustments),
+      net:p.wallet-starting-rebuys-adjustments
+    };
+  });
+}
+function finalStandings(results){
+  return [...results].sort((a,b)=>b.net-a.net);
+}
+function renderWinner(element,results){
+  const best=results[0]?.net??0;
+  const leaders=results.filter(p=>p.net===best);
+  element.textContent=best<=0?'No player finished ahead.':
+    (leaders.length===1?'Net winner: ':'Tied for top net profit: ')+leaders.map(p=>p.name).join(', ')+' · +'+money(best);
+}
+function extraBuyIn(p){
+  return p.rebuys+(p.topUps??Math.max(0,p.adjustments));
+}
+function resultRows(results){
+  return results.map(p=>{
+    const row=document.createElement('tr');
+    const name=document.createElement('th');name.scope='row';name.textContent=p.name;row.append(name);
+    const extra=extraBuyIn(p);
+    if(extra>0){
+      const badge=document.createElement('small');badge.className='extraBuyIn';badge.textContent='Extra buy-in '+money(extra);
+      name.append(badge);
+    }
+    for(const value of [p.starting,p.rebuys,p.adjustments,p.wallet,p.net]){
+      const cell=document.createElement('td');cell.textContent=money(value);row.append(cell);
+    }
+    row.lastElementChild.className=p.net>0?'credit':p.net<0?'debit':'';
+    return row;
+  });
+}
+function mobileResultCards(results,final=false){
+  return results.map(p=>{
+    const card=document.createElement('details'), summary=document.createElement('summary');
+    const title=document.createElement('strong'), balance=document.createElement('span');
+    title.textContent=p.name;
+    balance.textContent=(p.net>0?'+':'')+money(p.net)+' net · '+money(p.wallet)+' wallet';
+    summary.append(title,balance);
+    if(final&&extraBuyIn(p)>0){
+      const badge=document.createElement('small');badge.className='extraBuyIn';
+      badge.textContent='Extra buy-in '+money(extraBuyIn(p));
+      summary.append(badge);
+    }
+    balance.className=p.net>0?'credit':p.net<0?'debit':'muted';
+    const breakdown=document.createElement('p');breakdown.className='muted';
+    breakdown.textContent='Starting '+money(p.starting)+' · Rebuys '+money(p.rebuys)+' · Wallet added '+money(p.topUps??Math.max(0,p.adjustments))+' · Wallet removed '+money(p.withdrawals??Math.max(0,-p.adjustments));
+    card.append(summary);
+    card.append(breakdown);
+    return card;
+  });
+}
+function renderSummary(running){
+  const results=s.finished?finalStandings(gameResults()):gameResults();
+  $('gameSummary').hidden=!results.length;
+  $('summaryTitle').textContent=s.finished?'Final results':'Game summary';
+  if(s.finished)$('gameSummary').open=true;
+  $('summaryHelp').textContent=running?'Net is provisional. Chips in the pot are pending payout.':'Net shows wallet minus starting balance, rebuys, and manual wallet adjustments.';
+  $('summaryRows').replaceChildren(...resultRows(results));
+  $('summaryCards').replaceChildren(...mobileResultCards(results,!!s.finished));
+  $('summaryWinner').hidden=!s.finished;
+  if(s.finished)renderWinner($('summaryWinner'),results);
+  $('tableFinal').hidden=!s.finished;
+  if(s.finished){
+    renderWinner($('tableWinner'),results);
+    $('tableFinalCards').replaceChildren(...mobileResultCards(results,true));
+  }
+}
+const archiveDate=new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short'});
+let shownArchives;
+function showArchive(){
+  const game=archives.find(item=>item.id===$('archiveSelect').value);
+  $('archiveDetails').hidden=!game;
+  if(!game)return;
+  $('archiveMeta').textContent=game.hands+' completed '+(game.hands===1?'hand':'hands')+' · '+money(game.settings.sb)+' / '+money(game.settings.bb)+(game.cancelled?' · Last hand cancelled':'');
+  const results=finalStandings(game.results);
+  renderWinner($('archiveWinner'),results);
+  $('archiveRows').replaceChildren(...resultRows(results));
+  $('archiveCards').replaceChildren(...mobileResultCards(results,true));
+  const timeline=game.timeline??[];
+  const handNumbers=[...new Set(timeline.map(entry=>entry.hand))].filter(n=>n>0).sort((a,b)=>b-a);
+  const select=$('archiveHand');
+  select.replaceChildren(...['all',...handNumbers].map(hand=>{
+    const option=document.createElement('option');option.value=hand;option.textContent=hand==='all'?'All saved actions':'Hand '+hand;
+    return option;
+  }));
+  select.parentElement.hidden=!handNumbers.length;
+  function renderLog(){
+    const messages=select.value==='all'?(timeline.length?timeline.map(entry=>entry.action).reverse():game.log):
+      timeline.filter(entry=>entry.hand===Number(select.value)).map(entry=>entry.action);
+    $('archiveLog').replaceChildren(...messages.map(message=>{
+      const row=document.createElement('li');row.textContent=message;return row;
+    }));
+  }
+  select.onchange=renderLog;renderLog();
+}
+function renderArchives(){
+  shownArchives=archives;
+  const selected=$('archiveSelect').value;
+  const query=$('archiveSearch').value.trim().toLowerCase();
+  const matches=archives.filter(game=>[archiveDate.format(game.endedAt),...game.results.map(p=>p.name)].some(label=>label.toLowerCase().includes(query)));
+  $('archivePicker').hidden=!archives.length;
+  $('archiveEmpty').hidden=!!matches.length;
+  $('archiveEmpty').textContent=archives.length?'No games match your search.':'Finished games will appear here.';
+  $('archiveSelect').replaceChildren(...matches.map(game=>{
+    const option=document.createElement('option');option.value=game.id;
+    option.textContent=archiveDate.format(game.endedAt)+' · '+game.results.length+' players';
+    return option;
+  }));
+  if(matches.some(game=>game.id===selected))$('archiveSelect').value=selected;
+  showArchive();
+}
+$('archiveSelect').onchange=showArchive;
+$('archiveSearch').oninput=renderArchives;
+function renderDealtCards(running){
+  const dealt=running?s.players.filter(player=>!player.sitting):[];
+  const leftCount=Math.ceil(dealt.length/2), rightCount=dealt.length-leftCount;
+  $('dealtCards').replaceChildren(...dealt.map((player,index)=>{
+    const left=index<leftCount;
+    const position=left?index:dealt.length-1-index;
+    const count=left?leftCount:rightCount;
+    const y=count===1?29:15+position*53/(count-1);
+    const edge=4+Math.abs(y-43)*.19;
+    const pair=document.createElement('span');
+    pair.className='tableCards'+(player.folded?' foldedPair':'');
+    pair.style.left=(left?edge:100-edge)+'%';
+    pair.style.top=y+'%';
+    pair.style.setProperty('--pair-angle',(left?-22:22)+'deg');
+    pair.style.setProperty('--pair-scale',String(dealt.length>6 ? .7 : dealt.length>4 ? .84 : 1));
+    pair.append(document.createElement('i'),document.createElement('i'));
+    return pair;
+  }));
+}
+function walletChips(balance,largest){
+  const stack=document.createElement('span');
+  stack.className='walletChips';
+  stack.setAttribute('aria-hidden','true');
+  const count=balance>0&&largest>0?Math.ceil(balance/largest*6):0;
+  for(let i=0;i<count;i++){
+    const chip=document.createElement('i');
+    chip.style.setProperty('--chip-level',i);
+    stack.append(chip);
+  }
+  return stack;
+}
+function render(){
+  const running=s.street>=0, p=actor(), live=active().length>1, pending=owed().length;
+  const payoutOpen=!$('payout').hidden;
+  $('app').dataset.mode=payoutOpen?'showdown':running?'playing':'idle';
+  $('tableIdle').hidden=running||!!s.finished||s.hand>0;
+  $('openPlayers').hidden=!!s.finished;
+  if(shownArchives!==archives)renderArchives();
+  $('stage').textContent=s.finished?'Game finished':running?'Hand '+s.hand+' · '+streets[s.street]:'Table setup';
+  $('pot').textContent=money(pot());
+  $('price').textContent=s.finished?'Results saved in Game History':running?'Pot · Current bet '+money(high()):s.players.filter(joinable).length>=2?'Ready for the next hand':s.hand>0?'Rebuy to continue, or finish the game':'Add at least two funded players to start';
+  updateSyncNotice();
+  $('undo').disabled=!undo.length;
+  const undoHint=s.log[0]!==undo.at(-1)?.log?.[0]?s.log[0]:'Latest table change';
+  $('undo').title=undoHint?'Undo · '+undoHint:'Undo latest change';
+  $('newGame').disabled=!s.players.length;
+  $('finishGame').disabled=s.finished||!gameResults().length;
+  $('setup').hidden=running||!!s.finished;
+  $('stakes').hidden=running||!!s.finished;
+  const previous=[...roster.values()].filter(x=>!s.players.some(p=>p.name.toLowerCase()===x.name.toLowerCase()));
+  $('savedArea').hidden=running||s.finished||!previous.length;
+  $('savedPlayers').replaceChildren(...previous.map(player=>{
+    const button=document.createElement('button');
+    button.type='button';button.textContent=player.name+' · '+money(player.wallet);
+    button.onclick=()=>{change(()=>s.players.push({...player,sessionStartWallet:s.departed?.[player.id]?.sessionStartWallet??s.departed?.[player.id]?.startingWallet??player.wallet,street:0,total:0,folded:false}));edit(null);};
+    return button;
+  }));
+  $('start').disabled=s.players.filter(joinable).length<2;
+  const nextReady=!running&&!s.finished&&s.hand>0;
+  $('betweenHands').hidden=!nextReady;
+  $('quickNext').disabled=$('start').disabled;
+  if(!nextReady)tableRebuyOpen=false;
+  $('app').dataset.tableRebuy=String(tableRebuyOpen);
+  $('rebuyAtTable').setAttribute('aria-expanded',String(tableRebuyOpen));
+  $('rebuyAtTable').classList.toggle('primary',$('quickNext').disabled);
+  $('quickNext').classList.toggle('primary',!$('quickNext').disabled);
+  const atTable=running&&$('payout').hidden;
+  $('dockActions').hidden=!atTable||!p;
+  $('roundControls').hidden=!atTable||!!p;
+  $('tableControls').hidden=!atTable&&!nextReady;
+  $('dockTurn').textContent=p?p.name+'’s turn · '+streets[s.street]:'Betting complete';
+  $('board').dataset.street=running?String(s.street):'';
+  renderDealtCards(running);
+  const last=s.log[0]??'';
+  $('tableActivity').textContent=running&&!streets.includes(last)&&!last.startsWith('Hand ')?last:'';
+  $('tableActivity').title=$('tableActivity').textContent;
+  $('rebuyPanel').hidden=running||s.finished||!s.players.length;
+  const selectedRebuy=editing??$('rebuyPlayer').value;
+  $('rebuyPlayer').replaceChildren(...s.players.map(player=>{
+    const option=document.createElement('option');option.value=player.id;option.textContent=player.name;
+    return option;
+  }));
+  if(s.players.some(player=>player.id===selectedRebuy))$('rebuyPlayer').value=selectedRebuy;
+  renderSummary(running);
+  $('playerHint').textContent=running?'Tap a player for details':s.finished?'Tap a player for their final balance':'Tap a player to edit their wallet or seat';
+  $('players').dataset.seats=s.players.length;
+  const largestWallet=Math.max(0,...s.players.map(player=>player.wallet));
+  $('players').replaceChildren(...s.players.map(x=>{
+    const card=document.createElement('button');card.className='player';card.type='button';card.dataset.seatId=x.id;card.classList.toggle('folded',running&&x.folded);
+    card.setAttribute('aria-pressed',String(x.id===(running?p?.id:editing)));
+    card.disabled=false;
+    if(running||s.finished)card.setAttribute('aria-haspopup','dialog');
+    const title=document.createElement('strong');
+    title.textContent=x.name+(running?'':x.paused?' · Sitting out':x.id===s.nextDealer?' · Next dealer':'');
+    const heading=document.createElement('div');heading.className='seatHeading';heading.append(title);
+    if(running){
+      const roles=[[s.button,'D','Dealer'],[s.small,'SB','Small blind'],[s.big,'BB','Big blind']];
+      for(const [id,initials,label] of roles){
+        if(x.id!==id)continue;
+        const badge=document.createElement('span');badge.className='seatBadge';
+        badge.textContent=initials;badge.title=label;badge.setAttribute('aria-label',label);
+        heading.append(badge);
+      }
+    }
+    const wallet=document.createElement('span');wallet.className='seatWallet';wallet.textContent=money(x.wallet);
+    wallet.setAttribute('aria-label',money(x.wallet)+' in wallet');
+    const walletLabel=document.createElement('span');walletLabel.className='seatWalletLabel';
+    walletLabel.textContent='Current wallet';walletLabel.setAttribute('aria-hidden','true');
+    card.append(heading,walletLabel,wallet,walletChips(x.wallet,largestWallet));
+    if(running){
+      const status=document.createElement('span');status.className='seatStatus';
+      status.textContent=x.sitting?'Sitting out':totalLabel(x);
+      const contribution=document.createElement('span');contribution.className='seatContribution';
+      const chips=document.createElement('strong');chips.textContent=money(x.total);
+      contribution.append(chips,document.createTextNode(' in pot'));
+      card.append(contribution,status);
+    }
+    card.onclick=()=>running||s.finished?showPlayerDetails(x):edit(x);
+    if(!running&&!s.finished){
+      const handle=document.createElement('span');
+      handle.className='seatDragHandle';handle.textContent='⋮⋮';handle.title='Drag to reorder seats';
+      attachSeatDrag(handle,x.id);
+      heading.append(handle);
+      card.draggable=true;
+      card.ondragstart=event=>{event.dataTransfer.setData('text/plain',x.id);event.dataTransfer.effectAllowed='move';};
+      card.ondragover=event=>event.preventDefault();
+      card.ondrop=event=>{event.preventDefault();moveSeat(event.dataTransfer.getData('text/plain'),s.players.indexOf(x));};
+    }
+    return card;
+  }));
+  if(!p)customOpen=false;
+  $('actions').hidden=!running||!$('payout').hidden||!customOpen;
+  $('customToggle').setAttribute('aria-expanded',String(customOpen));
+  $('customToggle').textContent=customOpen?'Close':'Custom';
+  $('mic').disabled=!Speech;
+  $('mic').textContent=listening?'Listening… Tap to stop':'🎙 Speak action';
+  if(!Speech)$('voiceHelp').textContent='Voice is unavailable here. Type a command or open the dashboard in a browser with microphone support.';
+  $('actor').textContent=p?p.name+'’s actions':'Player actions';
+  const canAct=!!p;
+  $('call').disabled=!canAct;
+  $('call').textContent=p&&due(p)?'Call '+money(Math.min(due(p),p.wallet)):'Check';
+  $('fold').disabled=!canAct;
+  const mayRaise=canRaise(p);
+  $('allin').disabled=!(canAct&&(mayRaise||p.wallet<=due(p)));
+  $('bet').disabled=!(canAct&&mayRaise&&p.wallet>due(p));
+  $('bet').textContent=high()?'Raise':'Bet';
+  $('betLabel').textContent=high()?'Raise to (total for this street, ₹)':'Bet amount (₹)';
+  renderWagers(p,canAct&&mayRaise);
+  renderDeduction();
+  $('customToggle').disabled=!canAct;
+  $('minimum').disabled=$('potSize').disabled=$('less').disabled=$('more').disabled=$('bet').disabled;
+  const minTotal=high()+s.minRaise;
+  const shortStack=p&&p.street+p.wallet<minTotal;
+  $('minimum').textContent=shortStack?'All in '+money(p.street+p.wallet):(high()?'Min raise to ':'Min bet ')+money(minTotal);
+  $('next').disabled=!live||!!pending||s.street===3;
+  $('next').textContent=s.street>=0&&s.street<3?'Deal '+streets[s.street+1]:'Next street';
+  $('settle').disabled=live&&(!!pending||s.street<3)&&!(s.legacy&&!pending);
+  $('next').hidden=$('next').disabled;
+  $('settle').hidden=$('settle').disabled;
+  $('settle').textContent=live?'Showdown':'Award uncontested pot';
+  $('actionHelp').textContent=canAct?(mayRaise?'Minimum '+(high()?'raise to ':'bet ')+money(high()+s.minRaise):'Choose an available action.'):running&&live&&!pending?'Betting complete. '+(s.street===3?'Open showdown.':'Deal the next street.'):'';
+  $('history').replaceChildren(...s.log.slice(0,50).map(msg=>{const li=document.createElement('li');li.textContent=msg;return li;}));
+}
+function showPlayerDetails(player){
+  $('detailName').textContent=player.name;
+  $('detailStatus').textContent=s.street<0?'Final balance':
+    player.sitting?'Sitting out':totalLabel(player);
+  const values=[['Current wallet',player.wallet],['Starting wallet',player.startingWallet??player.wallet]];
+  if(s.street>=0)values.push(['In the pot',player.total],['This round',player.street]);
+  const rebuy=s.accounts?.[player.id]?.rebuys;
+  if(rebuy)values.push(['Rebuys',rebuy]);
+  $('detailWallets').replaceChildren(...values.map(([label,value],i)=>{
+    const row=document.createElement('div'), title=document.createElement('dt'), amount=document.createElement('dd');
+    row.className=i===0?'detailBalance':'';
+    title.textContent=label;amount.textContent=money(value);
+    row.append(title,amount);
+    return row;
+  }));
+  $('playerDetails').showModal();
+}
+function edit(p){
+  editing=p?.id??null;$('name').value=p?.name??'';$('wallet').value=p?p.wallet/100:500;
+  $('startingField').hidden=!p;
+  $('startingWallet').required=!!p;
+  $('startingWallet').value=p?p.startingWallet/100:'';
+  $('savePlayer').textContent=p?'Save wallet':'Add player';
+  $('clearEdit').hidden=!p;$('remove').hidden=!p;
+  $('sit').hidden=$('seat').hidden=$('dealer').hidden=!p;
+  $('sit').textContent=p?.paused?'Sit in':'Sit out';
+  $('seat').disabled=s.players.indexOf(p)<=0;
+  $('seatLater').hidden=!p;
+  $('seatLater').disabled=!p||s.players.indexOf(p)>=s.players.length-1;
+  $('dealer').disabled=!p||!joinable(p);
+  render();
+}
+$('setup').onsubmit=e=>{
+  e.preventDefault();const name=$('name').value.trim(), wallet=amount('wallet');
+  if(!name)return tell('Enter a player name.');
+  if(s.players.some(p=>p.id!==editing&&p.name.toLowerCase()===name.toLowerCase()))return tell('Use a different player name.');
+  change(()=>{const p=s.players.find(x=>x.id===editing);
+    if(p){
+      p.sessionStartWallet??=p.startingWallet;
+      const account=playerAccount(p);
+      const delta=wallet-p.wallet;
+      account.topUps=(account.topUps??Math.max(0,account.adjustments))+Math.max(0,delta);
+      account.withdrawals=(account.withdrawals??Math.max(0,-account.adjustments))+Math.max(0,-delta);
+      account.adjustments+=delta;
+      Object.assign(p,{name,wallet,startingWallet:amount('startingWallet')});
+    }
+    else s.players.push({id:crypto.randomUUID?.()??String(Date.now()),name,wallet,startingWallet:wallet,sessionStartWallet:wallet,street:0,total:0,folded:false});
+  });edit(null);
+};
+$('clearEdit').onclick=()=>edit(null);
+$('remove').onclick=()=>{
+  const player=s.players.find(p=>p.id===editing);
+  if(!player||s.street>=0)return;
+  change(()=>{
+    (s.departed??={})[player.id]={...player};
+    s.players=s.players.filter(p=>p.id!==editing);
+  });
+  edit(null);
+};
+function playerAccount(p){
+  const accounts=s.accounts??={};
+  return accounts[p.id]??={rebuys:0,adjustments:0};
+}
+$('rebuyForm').onsubmit=e=>{
+  e.preventDefault();
+  if(s.street>=0||s.finished)return;
+  const p=s.players.find(player=>player.id===$('rebuyPlayer').value), n=amount('rebuyAmount');
+  if(!p||!Number.isSafeInteger(n)||n<=0||n>1000000000)return tell('Choose a player and enter a valid rebuy amount.');
+  change(()=>{
+    p.wallet+=n;
+    playerAccount(p).rebuys+=n;
+    note(p.name+' rebought '+money(n));
+    tell(money(n)+' added to '+p.name+'’s wallet.');
+    $('rebuyAmount').value='';
+  });
+  if(editing===p.id)edit(p);
+};
+$('customToggle').onclick=()=>{
+  customOpen=!customOpen;render();
+  if(customOpen)$('actions').scrollIntoView({block:'nearest'});
+};
+$('buyInAll').onsubmit=e=>{
+  e.preventDefault();
+  const chips=amount('allAmount');
+  if(s.street>=0||s.finished||chips<=0||!Number.isSafeInteger(chips))return;
+  change(()=>{
+    for(const p of s.players){
+      p.wallet+=chips;
+      playerAccount(p).rebuys+=chips;
+      note(p.name+' rebought '+money(chips));
+    }
+    $('allAmount').value='';
+    tell(money(chips)+' added to each seated wallet.');
+  });
+  edit(null);
+};
+$('amount').oninput=renderDeduction;
+function stepWager(direction){
+  const p=actor();
+  if(!p||$('bet').disabled)return;
+  const max=p.street+p.wallet;
+  const floor=Math.min(max,high()+s.minRaise);
+  const current=amount('amount');
+  $('amount').value=(current?Math.max(floor,Math.min(max,current+direction*s.minRaise)):floor)/100;
+  renderDeduction();
+}
+$('less').onclick=()=>stepWager(-1);
+$('more').onclick=()=>stepWager(1);
+$('sit').onclick=()=>{const p=s.players.find(x=>x.id===editing);if(p){change(()=>{p.paused=!p.paused;});edit(p);}};
+$('dealer').onclick=()=>{const p=s.players.find(x=>x.id===editing);if(p&&joinable(p))change(()=>{s.nextDealer=p.id;});};
+function attachSeatDrag(handle,id){
+  let dragged=null;
+  handle.onclick=event=>event.stopPropagation();
+  handle.onpointerdown=event=>{
+    if(event.pointerType==='mouse')return;
+    dragged={id:event.pointerId,x:event.clientX,y:event.clientY};
+    handle.setPointerCapture(event.pointerId);
+  };
+  handle.onpointermove=event=>{
+    if(!dragged||event.pointerId!==dragged.id)return;
+    if(Math.hypot(event.clientX-dragged.x,event.clientY-dragged.y)>7)handle.classList.add('seatDragging');
+  };
+  handle.onpointercancel=()=>{dragged=null;handle.classList.remove('seatDragging');};
+  handle.onpointerup=event=>{
+    if(!dragged||event.pointerId!==dragged.id)return;
+    const moved=handle.classList.contains('seatDragging');
+    dragged=null;handle.classList.remove('seatDragging');
+    if(!moved)return;
+    const destination=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-seat-id]');
+    if(destination)moveSeat(id,s.players.findIndex(p=>p.id===destination.dataset.seatId));
+  };
+}
+function moveSeat(id,destination){
+  const index=s.players.findIndex(p=>p.id===id);
+  if(s.street>=0||s.finished||index<0||destination<0||destination>=s.players.length||index===destination)return;
+  const player=s.players[index];
+  change(()=>{
+    s.players.splice(index,1);s.players.splice(destination,0,player);
+    tell(player.name+' moved to seat '+(destination+1)+'.');
+  });
+  edit(player);
+}
+$('seat').onclick=()=>moveSeat(editing,s.players.findIndex(p=>p.id===editing)-1);
+$('seatLater').onclick=()=>moveSeat(editing,s.players.findIndex(p=>p.id===editing)+1);
+function loadStakes(){
+  for(const key of ['sb','bb','ante'])$(key).value=s.settings[key]/100;
+  $('checkToClose').checked=checkToClose();
+  $('potRule').value=s.settings.potRule??'combined';
+  $('potRule').onchange();
+}
+$('potRule').onchange=()=>{
+  $('potRuleHelp').textContent=$('potRule').value==='side'?'All-in players can win only the pots they contributed to.':'Any player still in the hand can win the full matched pot, including a short all-in.';
+}
+function archiveGame(){
+  const cancelled=s.street>=0;
+  if(cancelled){
+    for(const p of s.players)p.wallet+=p.total;
+    note('Hand '+s.hand+' cancelled. All contributions returned.');
+    for(const p of s.players){p.street=p.total=0;p.folded=false;}
+    s.street=-1;s.turn=null;
+  }
+  const endedAt=Date.now(), id=crypto.randomUUID();
+  const game={id,endedAt,hands:Math.max(0,s.hand-Number(cancelled)),cancelled,settings:{...s.settings},results:gameResults(),log:[...s.log],timeline:journal.filter(item=>item.session===(s.sessionKey??'legacy'))};
+  archives=[game,...archives];
+  undo.at(-1).removeArchiveOnUndo=id;
+  s.finished=id;
+  $('payout').hidden=true;
+}
+function finishGame(resultsScreen){
+  if(s.finished||!gameResults().length||!canWrite())return;
+  if(s.street>=0&&!window.confirm('Cancel the current hand, return its bets and blinds, and finish the game?'))return;
+  change(archiveGame);
+  edit(null);
+  showScreen(resultsScreen);
+  if(resultsScreen==='table')$('tableFinalTitle').focus();
+}
+$('finishGame').onclick=()=>finishGame('history');
+$('finishAtTable').onclick=()=>finishGame('table');
+$('rebuyAtTable').onclick=()=>{
+  if(s.street>=0||s.finished)return;
+  tableRebuyOpen=!tableRebuyOpen;
+  if(tableRebuyOpen){
+    const emptyWallet=s.players.find(p=>!p.paused&&p.wallet===0);
+    if(emptyWallet)$('rebuyPlayer').value=emptyWallet.id;
+  }
+  render();
+  if(tableRebuyOpen)$('rebuyAmount').focus({preventScroll:true});
+};
+$('newGame').onclick=()=>{
+  if(!s.players.length)return;
+  if(s.street>=0&&!window.confirm('End this hand and reset everyone to their starting wallets?'))return;
+  change(()=>{
+    if(!s.finished&&(s.hand>0||Object.keys(s.accounts??{}).length))archiveGame();
+    const players=s.players.map(p=>({...p,wallet:p.startingWallet,sessionStartWallet:p.startingWallet,street:0,total:0,folded:false,sitting:false}));
+    s={...structuredClone(fresh),players,settings:s.settings,sessionKey:crypto.randomUUID()};customOpen=false;
+    $('payout').hidden=true;
+    $('amount').value=$('command').value='';
+    tell('New game ready. Starting wallets restored.');
+  });
+  loadStakes();edit(null);
+};
+$('undo').onclick=()=>{
+  if(!undo.length||!canWrite())return;
+  const undone=s.log[0]!==undo.at(-1)?.log?.[0]?s.log[0]:'';
+  clearVoice();s=undo.pop();
+  if(Number.isInteger(s.journalLength)){journal.length=s.journalLength;delete s.journalLength;}
+  if(s.removeArchiveOnUndo){
+    archives=archives.filter(game=>game.id!==s.removeArchiveOnUndo);
+    delete s.removeArchiveOnUndo;
+  }
+  $('payout').hidden=true;tell(undone?'Undid: '+undone:'Last change undone.');save();loadStakes();edit(null);
+};
+function selectRules(checks, potRule){
+  $('checkToClose').checked=checks;
+  $('potRule').value=potRule;
+  $('potRule').dispatchEvent(new Event('change'));
+}
+$('standardRules').onclick=()=>selectRules(false,'side');
+$('houseRules').onclick=()=>selectRules(true,'combined');
+
+$('stakes').onsubmit=e=>{
+  e.preventDefault();
+  const stakes={sb:amount('sb'),bb:amount('bb'),ante:amount('ante'),checkToClose:$('checkToClose').checked,potRule:$('potRule').value};
+  startHand(stakes);
+};
+$('quickNext').onclick=()=>startHand(s.settings);
+function startHand(stakes){
+  if(s.street>=0||s.finished)return;
+  if(stakes.sb<=0||stakes.bb<stakes.sb||stakes.ante<0)return tell('Use positive blinds with the big blind at least as large as the small blind.');
+  const seats=s.players.filter(joinable);
+  if(seats.length<2)return;
+  change(()=>{
+    const next=clockwise(s.button).filter(joinable);
+    // When going heads-up, rotate the big blind to the other remaining player.
+    const previousBig=seats.find(p=>p.id===s.big);
+    const requested=seats.find(p=>p.id===s.nextDealer);
+    const dealer=requested??(seats.length===2&&previousBig?previousBig:next[0]);
+    s.settings=stakes;customOpen=false;
+    s.street=0;s.hand++;s.actionAt={};s.checked=[];s.handBlind=s.minRaise=s.forcedPrice=stakes.bb;
+    s.legacy=false;s.nextDealer=null;s.button=dealer.id;
+    for(const p of s.players){
+      p.street=p.total=0;p.sitting=!joinable(p);p.folded=p.sitting;
+      if(!p.sitting){const ante=Math.min(stakes.ante,p.wallet);p.wallet-=ante;p.total+=ante;}
+    }
+    const following=clockwise(dealer.id).filter(p=>!p.sitting);
+    const small=seats.length===2?dealer:following[0];
+    const big=seats.length===2?following[0]:following[1];
+    s.small=small.id;s.big=big.id;
+    move(small,Math.min(small.wallet,stakes.sb));move(big,Math.min(big.wallet,stakes.bb));
+    note('Hand '+s.hand+' · '+dealer.name+' deals · '+money(stakes.sb)+' / '+money(stakes.bb)+(stakes.ante?' · Ante '+money(stakes.ante):''));
+    pickAfter(big.id);
+    showScreen('table');
+    $('amount').value=$('command').value='';
+  });
+}
+function action(kind,target){
+  const p=actor();if(!p)return;
+  const price=high(), gap=due(p), n=target===undefined?Math.min(gap,p.wallet):target-p.street;
+  if(kind==='bet'){
+    if(!canRaise(p))return tell('This player can call or fold.');
+    if(!Number.isSafeInteger(n)||n<=0||n>p.wallet||target<=price)return tell('Enter a total above '+money(price)+' and within this wallet.');
+    if(target-price<s.minRaise&&n!==p.wallet)return tell('Minimum total is '+money(price+s.minRaise)+'.');
+  }
+  change(()=>{
+    if(kind==='fold'){p.folded=true;note(p.name+' folded');}
+    else {
+      move(p,n);
+      if(kind==='bet')s.checked=[];
+      else if(n===0)(s.checked??=[]).push(p.id);
+      if(kind==='bet'&&target-price>=s.minRaise)s.minRaise=target-price;
+      const label=kind==='bet'?(price?' raised to ':' bet '):n?' called ':' checked';
+      note(p.name+label+(kind==='bet'?money(target):n?money(n):'')+(p.wallet===0?' · all in':''));
+    }
+    s.actionAt[p.id]=kind==='bet'?target:price;
+    const remaining=active();
+    if(remaining.length===1){
+      awardUncontested(remaining[0]);
+      return;
+    }
+    pickAfter(p.id);
+  });
+}
+$('call').onclick=()=>action('call');
+$('fold').onclick=()=>action('fold');
+$('allin').onclick=()=>{
+  const p=actor();
+  if(!p||!window.confirm(p.name+': put the remaining '+money(p.wallet)+' in the pot?'))return;
+  if(p.wallet<=due(p))action('call');else action('bet',p.street+p.wallet);
+};
+$('betForm').onsubmit=e=>{e.preventDefault();action('bet',amount('amount'));if(!$('notice').textContent){$('amount').value='';renderDeduction();}};
+$('minimum').onclick=()=>{
+  const p=actor();
+  if(p)action('bet',Math.min(p.street+p.wallet,high()+s.minRaise));
+};
+$('potSize').onclick=()=>{
+  const p=actor();
+  $('amount').value=Math.min(p.street+p.wallet,Math.max(high()+s.minRaise,high()+pot()+due(p)))/100;
+  renderDeduction();
+};
+$('next').onclick=()=>change(()=>{
+  returnUncalled();
+  s.street++;s.actionAt={};s.checked=[];s.minRaise=s.handBlind;s.forcedPrice=0;
+  for(const p of s.players)p.street=0;
+  pickAfter(s.button);note(streets[s.street]);
+});
+function finishHand(){
+  for(const p of s.players){p.street=p.total=0;p.folded=false;}
+  s.street=-1;s.turn=null;note('Hand '+s.hand+' ended');$('payout').hidden=true;
+}
+function awardUncontested(winner){
+  returnUncalled();
+  const winnings=pot();
+  winner.wallet+=winnings;
+  payoutAnimation=[winner.id];
+  const message=winner.name+' won '+money(winnings)+' uncontested.';
+  note(message);
+  finishHand();
+  tell(message);
+}
+function payoutPots(refund){
+  const eligible=active();
+  if(s.settings.potRule!=='side'||eligible.length<2)return [{value:pot()-refund.excess,eligible}];
+  const contributions=s.players.map(player=>({player,total:player.total-(player===refund.top?refund.excess:0)}));
+  const levels=[...new Set(contributions.map(entry=>entry.total).filter(Boolean))].sort((a,b)=>a-b);
+  let prior=0;
+  const pots=[];
+  for(const level of levels){
+    const paid=contributions.filter(entry=>entry.total>=level);
+    const value=(level-prior)*paid.length;prior=level;
+    const winners=paid.map(entry=>entry.player).filter(player=>!player.folded);
+    const previous=pots.at(-1);
+    if(previous&&(!winners.length||(winners.length===previous.eligible.length&&winners.every((p,i)=>p===previous.eligible[i]))))previous.value+=value;
+    else pots.push({value,eligible:winners.length?winners:eligible});
+  }
+  return pots.length?pots:[{value:0,eligible}];
+}
+$('settle').onclick=()=>{
+  clearVoice();
+  const form=$('winners'), refund=uncalledWager(), pots=payoutPots(refund);
+  const value=pots.reduce((total,pot)=>total+pot.value,0);
+  form.replaceChildren();
+  setupCards(form);
+  const groups=pots.map(({value,eligible},index)=>{
+    const group=document.createElement('fieldset'), legend=document.createElement('legend');
+    const name=s.settings.potRule==='side'?(index?'Side pot '+index:'Main pot'):'Combined pot';
+    legend.textContent=name+' · '+money(value);
+    group.className='winnerChoices';group.append(legend);
+    for(const p of eligible){
+      const label=document.createElement('label'), input=document.createElement('input');
+      input.type='checkbox';input.value=p.id;input.checked=input.disabled=eligible.length===1;
+      label.append(input,document.createTextNode(p.name));group.append(label);
+    }
+    form.append(group);
+    return group;
+  });
+  if(refund.excess){
+    const returned=document.createElement('p');returned.className='muted';
+    returned.textContent=money(refund.excess)+' uncalled bet returns to '+refund.top.name+'.';
+    form.append(returned);
+  }
+  const estimate=document.createElement('div');estimate.className='payoutEstimate';estimate.setAttribute('role','status');form.append(estimate);
+  const pay=document.createElement('button');pay.className='primary';
+  function shares(){
+    const totals=new Map();
+    for(const [i,group] of groups.entries()){
+      const selected=new Set([...group.querySelectorAll('input:checked')].map(input=>input.value));
+      const recipients=clockwise(s.button).filter(p=>selected.has(p.id));
+      if(!recipients.length)return [];
+      recipients.forEach((p,index)=>{
+        const amount=Math.floor(pots[i].value/recipients.length)+Number(index<pots[i].value%recipients.length);
+        totals.set(p,(totals.get(p)??0)+amount);
+      });
+    }
+    return [...totals].map(([player,amount])=>({player,amount}));
+  }
+  function preview(){
+    const selected=shares();
+    pay.disabled=!selected.length;
+    estimate.textContent=selected.length?selected.map(({player,amount})=>player.name+' '+money(amount)).join(' · '):'Select a winner for each pot';
+    pay.textContent=selected.length>1?'Pay out '+money(value):'Award '+money(value);
+  }
+  form.onchange=preview;
+  form.updatePayoutPreview=preview;
+  preview();
+  const back=document.createElement('button');back.type='button';back.textContent='Back';back.onclick=()=>{$('payout').hidden=true;tell('');render();};
+  const row=document.createElement('div');row.className='buttons';row.append(pay,back);form.append(row);
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const selected=shares();
+    if(!selected.length)return;
+    change(()=>{
+      returnUncalled();
+      for(const {player,amount} of selected){player.wallet+=amount;note(player.name+' won '+money(amount));}
+      payoutAnimation=selected.map(({player})=>player.id);
+      finishHand();
+      tell(selected.map(({player,amount})=>player.name+' won '+money(amount)).join(' · '));
+    });
+  };
+  $('payout').hidden=false;showScreen('table');render();
+  animateElement($('payout'),[{opacity:.55,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:190,easing:'ease-out'});
+};
+
+function compare(a,b){
+  for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];
+  return 0;
+}
+function rankFive(cards){
+  const ranks=cards.map(card=>'23456789tjqka'.indexOf(card[0])+2).sort((a,b)=>b-a);
+  const group=[...new Set(ranks)].map(rank=>[ranks.filter(r=>r===rank).length,rank]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
+  const values=group.map(pair=>pair[1]);
+  const straight=group.length===5?(ranks[0]-ranks[4]===4?ranks[0]:ranks.join()==='14,5,4,3,2'?5:0):0;
+  const flush=cards.every(card=>card[1]===cards[0][1]);
+  if(straight&&flush)return [8,straight];
+  if(group[0][0]===4)return [7,...values];
+  if(group[0][0]===3&&group[1][0]===2)return [6,...values];
+  if(flush)return [5,...ranks];
+  if(straight)return [4,straight];
+  if(group[0][0]===3)return [3,...values];
+  if(group[0][0]===2&&group[1][0]===2)return [2,...values];
+  if(group[0][0]===2)return [1,...values];
+  return [0,...ranks];
+}
+function bestHand(cards){
+  let rank=[-1], winningCards=[];
+  for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){
+    const five=cards.filter((_,index)=>index!==i&&index!==j);
+    const candidate=rankFive(five);
+    if(compare(candidate,rank)>0){rank=candidate;winningCards=five;}
+  }
+  return {rank,cards:winningCards};
+}
+const handNames=['High card','Pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
+const cardSuits={s:['♠','Spades'],h:['♥','Hearts'],d:['♦','Diamonds'],c:['♣','Clubs']};
+const cardRanks='akqjt98765432';
+const rankName=rank=>rank==='t'?'10':rank.toUpperCase();
+const cardFace=card=>rankName(card[0])+cardSuits[card[1]][0];
+function setupCards(form){
+  const players=active();
+  $('cardCalculator').hidden=players.length<2||s.street!==3;
+  $('cardCalculator').open=false;
+  $('cardResults').hidden=true;
+  let selectedSlot=null, suit='s';
+  function makeGroup(name,count){
+    const group=document.createElement('fieldset'), legend=document.createElement('legend');
+    group.className='cardSlots';legend.textContent=name;group.append(legend);
+    const slots=Array.from({length:count},(_,i)=>{
+      const button=document.createElement('button');
+      const slot={button,label:name+' · Card '+(i+1),card:null};
+      button.type='button';
+      button.onclick=()=>{
+        selectedSlot=slot;
+        if(slot.card)suit=slot.card[1];
+        renderPicker();$('cardPicker').showModal();
+      };
+      group.append(button);
+      return slot;
+    });
+    return {group,slots};
+  }
+  const board=makeGroup('Board cards',5);
+  const hands=players.map(p=>makeGroup(p.name+'’s cards',2));
+  const groups=[board,...hands], slots=groups.flatMap(group=>group.slots);
+  $('cardSlots').replaceChildren(...groups.map(group=>group.group));
+  function renderSlots(){
+    for(const slot of slots){
+      slot.button.textContent=slot.card?cardFace(slot.card):'+';
+      slot.button.className=slot.card?(slot.card[1]==='h'||slot.card[1]==='d'?'cardFace redSuit':'cardFace'):'emptyCard';
+      slot.button.setAttribute('aria-label',slot.label+(slot.card?' · '+rankName(slot.card[0])+' of '+cardSuits[slot.card[1]][1]:' · Empty'));
+    }
+  }
+  function renderPicker(){
+    $('cardPickerTitle').textContent=selectedSlot.label;
+    $('clearCard').disabled=!selectedSlot.card;
+    $('suitChoices').replaceChildren(...Object.entries(cardSuits).map(([key,[symbol,name]])=>{
+      const button=document.createElement('button');
+      button.type='button';button.textContent=symbol;
+      button.className=key==='h'||key==='d'?'redSuit':'';
+      button.setAttribute('aria-label',name);
+      button.setAttribute('aria-pressed',String(suit===key));
+      button.onclick=()=>{suit=key;renderPicker();};
+      return button;
+    }));
+    const used=new Set(slots.filter(slot=>slot!==selectedSlot).map(slot=>slot.card));
+    $('rankChoices').replaceChildren(...[...cardRanks].map(rank=>{
+      const card=rank+suit, button=document.createElement('button');
+      button.type='button';button.textContent=cardFace(card);
+      button.className=suit==='h'||suit==='d'?'cardFace redSuit':'cardFace';
+      button.disabled=used.has(card);
+      button.setAttribute('aria-label',rankName(rank)+' of '+cardSuits[suit][1]);
+      button.onclick=()=>{
+        selectedSlot.card=card;renderSlots();
+        const next=slots.slice(slots.indexOf(selectedSlot)+1).find(slot=>!slot.card);
+        if(next){selectedSlot=next;renderPicker();}
+        else $('cardPicker').close();
+      };
+      return button;
+    }));
+  }
+  $('clearCard').onclick=()=>{
+    if(!selectedSlot)return;
+    selectedSlot.card=null;renderSlots();renderPicker();
+  };
+  renderSlots();
+  $('cards').onsubmit=e=>{
+    e.preventDefault();
+    if(slots.some(slot=>!slot.card))return tell('Select five board cards and two cards for each player still in the hand.');
+    const community=board.slots.map(slot=>slot.card);
+    const ranks=new Map(players.map((p,i)=>[p.id,bestHand(community.concat(hands[i].slots.map(slot=>slot.card)))]));
+    for(const group of form.querySelectorAll('fieldset')){
+      const inputs=[...group.querySelectorAll('input')];
+      const best=inputs.map(input=>ranks.get(input.value)).sort((a,b)=>compare(b.rank,a.rank))[0];
+      for(const input of inputs)input.checked=compare(ranks.get(input.value).rank,best.rank)===0;
+    }
+    const revealed=players.map(player=>{
+      const best=ranks.get(player.id);
+      return player.name+' · '+(best.rank[0]===8&&best.rank[1]===14?'Royal flush':handNames[best.rank[0]])+' · '+best.cards.map(cardFace).join(' ');
+    });
+    $('cardResults').replaceChildren(...revealed.map(label=>{const line=document.createElement('p');line.textContent=label;return line;}));
+    $('cardResults').hidden=false;
+    $('cardCalculator').open=false;
+    form.updatePayoutPreview?.();
+    tell('Winners selected from the cards. Review and confirm the payout.');
+  };
+}
+function clearVoice(){
+  voiceDraft=null;
+  $('voiceReview').hidden=true;
+}
+function verbalAmount(raw){
+  const value=raw.replace(/(?:₹|rs\.?|inr|rupees?|bucks)/g,' ').trim();
+  if(/^\d+(?:\.\d{1,2})?$/.test(value))return Number(value);
+  const ones='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+  const tens='twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+  const scales={thousand:1000,lakh:100000,lac:100000,million:1000000};
+  let total=0, part=0, previousScale=Infinity;
+  for(const word of value.replace(/\band\b/g,' ').trim().split(/\s+/)){
+    if(word==='a')part+=1;
+    else if(ones.includes(word))part+=ones.indexOf(word);
+    else if(tens.includes(word))part+=(tens.indexOf(word)+2)*10;
+    else if(word==='hundred'&&part>0&&part<10)part*=100;
+    else if(Object.hasOwn(scales,word)&&part&&scales[word]<previousScale){
+      previousScale=scales[word];total+=part*previousScale;part=0;
+    }else return NaN;
+  }
+  return total+part;
+}
+function parseVoice(raw){
+  let phrase=raw.toLowerCase().trim().replace(/[.!?]+$/,'').replace(/,/g,'').replace(/[–-]/g,' ').replace(/\s+/g,' ');
+  phrase=phrase.replace(/^(?:please )?(?:i |i'll |i will )?/,'').replace(/ please$/,'');
+  const simple={'call':'call','check':'call','fold':'fold','all in':'allin','allin':'allin','go all in':'allin','shove':'allin','jam':'allin','next street':'next','deal flop':'next','deal turn':'next','deal river':'next','showdown':'settle','award pot':'settle','undo':'undo','undo last action':'undo'};
+  if(Object.hasOwn(simple,phrase))return {button:simple[phrase],phrase};
+  const match=phrase.match(/^(bet|put|put in|raise)(?: (to|by))? (.+)$/);
+  if(!match)return null;
+  const [,verb,mode,spoken]=match;
+  const value=verbalAmount(spoken);
+  if(!Number.isFinite(value)||value<=0||value>10000000)return null;
+  return {button:'bet',phrase,verb,mode,value};
+}
+function reviewVoice(raw,alternatives=[]){
+  clearVoice();
+  const command=[raw,...alternatives].map(parseVoice).find(Boolean);
+  $('command').value=raw;
+  if(!command)return tell('Heard “'+raw+'”. Edit it or try “call” or “raise to one hundred”.');
+  const p=actor();
+  const namedStreet=command.phrase.match(/^deal (flop|turn|river)$/)?.[1];
+  if((command.phrase==='check'&&p&&due(p)>0)||
+     (namedStreet&&namedStreet!==streets[s.street+1]?.toLowerCase())||
+     (command.verb==='raise'&&!high())||(command.verb==='bet'&&high())){
+    return tell('That command does not match the current betting round.');
+  }
+  if($(command.button).disabled||$(command.button).closest('[hidden]'))return tell('That action is unavailable right now.');
+  if(command.value&&command.mode==='by')command.value+=high()/100;
+  if(command.value){
+    const target=Math.round(command.value*100), committed=target-p.street;
+    if(target<=high()||committed>p.wallet||(target<high()+s.minRaise&&committed!==p.wallet)){
+      return tell('That amount is unavailable. Enter at least '+money(high()+s.minRaise)+' or use All in if your wallet is smaller.');
+    }
+  }
+  voiceDraft=command;
+  const labels={call:$('call').textContent,bet:high()?'Raise to':'Bet',allin:'All in',fold:'Fold',next:$('next').textContent,settle:$('settle').textContent,undo:'Undo'};
+  const needsPlayer=['call','bet','allin','fold'].includes(command.button);
+  $('voiceCommand').textContent=(needsPlayer&&p?p.name+' · ':'')+labels[command.button]+(command.value?' '+money(Math.round(command.value*100)):'');
+  $('voiceReview').hidden=false;
+  tell('');
+}
+$('commandForm').onsubmit=e=>{e.preventDefault();reviewVoice($('command').value);};
+$('voiceCancel').onclick=clearVoice;
+$('voiceApply').onclick=()=>{
+  const command=voiceDraft;clearVoice();
+  if(!command||$(command.button).disabled||$(command.button).closest('[hidden]'))return;
+  if(command.value){
+    $('amount').value=command.value;
+    $('betForm').requestSubmit();
+  }else $(command.button).click();
+};
+let recognizer=null;
+$('mic').onclick=()=>{
+  if(!Speech)return;
+  if(listening){recognizer?.stop();return;}
+  clearVoice();tell('');
+  const recognition=new Speech();
+  recognizer=recognition;
+  recognition.lang='en-IN';
+  recognition.maxAlternatives=5;
+  const startState=JSON.stringify(s);
+  recognition.onresult=event=>{
+    if(startState!==JSON.stringify(s)||!$('payout').hidden)return tell('The table changed. Speak the action again.');
+    const [first,...others]=Array.from(event.results[0],item=>item.transcript);
+    reviewVoice(first,others);
+  };
+  recognition.onerror=event=>{
+    const messages={
+      'not-allowed':'Allow microphone access or type a command below.',
+      'no-speech':'No speech detected. Speak after tapping the microphone, or type the command.',
+      'audio-capture':'No microphone found. You can type the command below.',
+      network:'Speech recognition is unavailable right now. Type the command below.'
+    };
+    tell(messages[event.error]??'Voice didn’t come through. Try again or type the command.');
+  };
+  recognition.onend=()=>{listening=false;recognizer=null;render();};
+  try {recognition.start();listening=true;render();}
+  catch {tell('Could not start the microphone. Type the command below.');}
+};
+loadStakes();
+render();
+showScreen(s.finished||s.players.length?'table':'players');
+let installPrompt;
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();installPrompt=event;
+});
+$('install').hidden=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+$('install').onclick=async()=>{
+  if(!installPrompt){$('installHelp').showModal();return;}
+  const prompt=installPrompt;installPrompt=null;
+  await prompt.prompt();
+};
+window.addEventListener('appinstalled',()=>{$('install').hidden=true;});
+function syncFullScreen(){
+  const immersive=matchMedia('(display-mode: fullscreen)').matches;
+  const active=!!document.fullscreenElement;
+  const button=$('fullScreen');
+  button.hidden=(!document.fullscreenEnabled||immersive)&&!active;
+  button.setAttribute('aria-label',active?'Exit full screen':'Enter full screen');
+  button.title=active?'Exit full screen':'Enter full screen';
+}
+$('fullScreen').onclick=async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  }catch{tell('Full screen is unavailable in this browser view.');}
+};
+document.addEventListener('fullscreenchange',syncFullScreen);
+syncFullScreen();
+const refreshThreshold=78;
+let pullStart=null, pullReady=false;
+function resetPull(){
+  pullStart=null;pullReady=false;$('pullHint').hidden=true;
+}
+$('app').addEventListener('touchstart',event=>{
+  resetPull();
+  if(event.touches.length!==1||$('workspacePanel').scrollTop>0)return;
+  if(!event.target.closest('header, nav, #board')||event.target.closest('button,input,select'))return;
+  const point=event.touches[0];
+  pullStart={x:point.clientX,y:point.clientY};
+},{passive:true});
+$('app').addEventListener('touchmove',event=>{
+  if(!pullStart)return;
+  if(event.touches.length!==1){resetPull();return;}
+  const point=event.touches[0], dx=Math.abs(point.clientX-pullStart.x), dy=point.clientY-pullStart.y;
+  if(dy<0||dx>Math.max(18,dy)){resetPull();return;}
+  pullReady=dy>=refreshThreshold;
+  $('pullHint').hidden=dy<15;
+  $('pullHint').textContent=pullReady?'Release to refresh':'Pull to refresh';
+},{passive:true});
+$('app').addEventListener('touchend',()=>{
+  const reload=pullReady;
+  resetPull();
+  if(reload)location.reload();
+},{passive:true});
+$('app').addEventListener('touchcancel',resetPull,{passive:true});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').then(registration=>{
+  const report=()=>{pendingUpdate=true;updateSyncNotice();};
+  if(registration.waiting)report();
+  registration.addEventListener('updatefound',()=>{
+    const worker=registration.installing;
+    worker?.addEventListener('statechange',()=>{
+      if(worker.state==='installed'&&navigator.serviceWorker.controller)report();
+    });
+  });
+  $('reloadGame').onclick=()=>{
+    if(!pendingUpdate||!registration.waiting||s.street>=0||storedState()!==lastSaved){location.reload();return;}
+    navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});
+    registration.waiting.postMessage('apply-update');
+  };
+}).catch(()=>{});
+
+</script></html>
