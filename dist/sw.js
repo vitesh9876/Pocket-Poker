@@ -1,5 +1,5 @@
-const cacheName='pocket-poker-shell-v29';
-const files=['/','/poker.css','/manifest.webmanifest','/poker-192.png','/poker-512.png','/poker-room.webp'];
+const cacheName='pocket-poker-shell-v30';
+const files=['/','/poker.css','/liquid-glass.js','/manifest.webmanifest','/poker-192.png','/poker-512.png','/poker-room.webp'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files.map(path=>new Request(path,{credentials:'same-origin',cache:'reload'})))));
 });
